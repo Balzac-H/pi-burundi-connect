@@ -241,6 +241,64 @@ export type Database = {
         }
         Relationships: []
       }
+      order_items: {
+        Row: {
+          created_at: string
+          id: string
+          montant: number
+          order_id: string
+          prix_unitaire: number
+          produit_id: string | null
+          quantite: number
+          titre: string
+          unite: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          montant: number
+          order_id: string
+          prix_unitaire: number
+          produit_id?: string | null
+          quantite: number
+          titre: string
+          unite?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          montant?: number
+          order_id?: string
+          prix_unitaire?: number
+          produit_id?: string | null
+          quantite?: number
+          titre?: string
+          unite?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "gains_lignes"
+            referencedColumns: ["order_id"]
+          },
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_produit_id_fkey"
+            columns: ["produit_id"]
+            isOneToOne: false
+            referencedRelation: "produits"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       orders: {
         Row: {
           acheteur_id: string
@@ -299,39 +357,51 @@ export type Database = {
       }
       payments: {
         Row: {
+          a_rembourser: boolean
           commission: number | null
           created_at: string
           facture: Json | null
           id: string
           montant: number
           order_id: string
+          paid_held_at: string | null
           pi_payment_id: string
+          rembourse_le: string | null
+          rembourse_par: string | null
           statut: string
           txid: string | null
           updated_at: string
           user_id: string
         }
         Insert: {
+          a_rembourser?: boolean
           commission?: number | null
           created_at?: string
           facture?: Json | null
           id?: string
           montant: number
           order_id: string
+          paid_held_at?: string | null
           pi_payment_id: string
+          rembourse_le?: string | null
+          rembourse_par?: string | null
           statut?: string
           txid?: string | null
           updated_at?: string
           user_id: string
         }
         Update: {
+          a_rembourser?: boolean
           commission?: number | null
           created_at?: string
           facture?: Json | null
           id?: string
           montant?: number
           order_id?: string
+          paid_held_at?: string | null
           pi_payment_id?: string
+          rembourse_le?: string | null
+          rembourse_par?: string | null
           statut?: string
           txid?: string | null
           updated_at?: string
@@ -698,7 +768,35 @@ export type Database = {
       annuler_commandes_perimees: { Args: never; Returns: number }
       commande_a_litige: { Args: { _order: string }; Returns: boolean }
       confirmer_reception: { Args: { _order: string }; Returns: undefined }
+      creer_commandes: {
+        Args: { _lignes: Json }
+        Returns: {
+          acheteur_id: string
+          created_at: string
+          id: string
+          livre_declare_at: string | null
+          montant: number
+          produit_id: string | null
+          quantite: number
+          recu_confirme: boolean
+          statut: string
+          titre: string
+          unite: string
+          updated_at: string
+          vendeur_id: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "orders"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       declarer_livraison: { Args: { _order: string }; Returns: undefined }
+      decrementer_stock: {
+        Args: { _produit: string; _qte: number }
+        Returns: boolean
+      }
       ecrire_audit: {
         Args: {
           _acteur: string
