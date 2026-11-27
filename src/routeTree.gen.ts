@@ -23,6 +23,7 @@ import { Route as PaiementRouteImport } from './routes/paiement'
 import { Route as PanierRouteImport } from './routes/panier'
 import { Route as ParametresRouteImport } from './routes/parametres'
 import { Route as PortefeuilleRouteImport } from './routes/portefeuille'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as TransparenceRouteImport } from './routes/transparence'
@@ -111,6 +112,11 @@ const ParametresRoute = ParametresRouteImport.update({
 const PortefeuilleRoute = PortefeuilleRouteImport.update({
   id: '/portefeuille',
   path: '/portefeuille',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -224,6 +230,7 @@ export interface FileRoutesByFullPath {
   '/panier': typeof PanierRoute
   '/parametres': typeof ParametresRoute
   '/portefeuille': typeof PortefeuilleRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
   '/transparence': typeof TransparenceRoute
@@ -258,6 +265,7 @@ export interface FileRoutesByTo {
   '/panier': typeof PanierRoute
   '/parametres': typeof ParametresRoute
   '/portefeuille': typeof PortefeuilleRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
   '/transparence': typeof TransparenceRoute
@@ -294,6 +302,7 @@ export interface FileRoutesById {
   '/panier': typeof PanierRoute
   '/parametres': typeof ParametresRoute
   '/portefeuille': typeof PortefeuilleRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
   '/transparence': typeof TransparenceRoute
@@ -331,6 +340,7 @@ export interface FileRouteTypes {
     | '/panier'
     | '/parametres'
     | '/portefeuille'
+    | '/robots.txt'
     | '/sitemap.xml'
     | '/support'
     | '/transparence'
@@ -365,6 +375,7 @@ export interface FileRouteTypes {
     | '/panier'
     | '/parametres'
     | '/portefeuille'
+    | '/robots.txt'
     | '/sitemap.xml'
     | '/support'
     | '/transparence'
@@ -400,6 +411,7 @@ export interface FileRouteTypes {
     | '/panier'
     | '/parametres'
     | '/portefeuille'
+    | '/robots.txt'
     | '/sitemap.xml'
     | '/support'
     | '/transparence'
@@ -436,6 +448,7 @@ export interface RootRouteChildren {
   PanierRoute: typeof PanierRoute
   ParametresRoute: typeof ParametresRoute
   PortefeuilleRoute: typeof PortefeuilleRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SupportRoute: typeof SupportRoute
   TransparenceRoute: typeof TransparenceRoute
@@ -553,6 +566,13 @@ declare module '@tanstack/react-router' {
       path: '/portefeuille'
       fullPath: '/portefeuille'
       preLoaderRoute: typeof PortefeuilleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -718,6 +738,7 @@ const rootRouteChildren: RootRouteChildren = {
   PanierRoute: PanierRoute,
   ParametresRoute: ParametresRoute,
   PortefeuilleRoute: PortefeuilleRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SupportRoute: SupportRoute,
   TransparenceRoute: TransparenceRoute,
