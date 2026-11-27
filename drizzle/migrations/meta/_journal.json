@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794622336170,
+      "tag": "0000_wico_paiements_escrow",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794622369518,
+      "tag": "0001_wico_prix_vendeur_avis",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794622407331,
+      "tag": "0002_wico_gouvernance",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794622430272,
+      "tag": "0003_wico_activite_hygiene",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794751702792,
+      "tag": "0004_wico_panier_stock_remboursements",
+      "breakpoints": true
+    }
+  ]
+}

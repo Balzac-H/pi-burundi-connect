@@ -1,23 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ProfilComplet } from "@/components/ProfilComplet";
-import { parUtilisateur } from "@/lib/data";
 
 export const Route = createFileRoute("/profil/$id")({
-  head: ({ params }) => {
-    const u = parUtilisateur(params.id);
-    return {
-      meta: [
-        { title: `${u.nom} — Profil WICO` },
-        { name: "description", content: `${u.nom}, ${u.metier} à ${u.ville}. Note ${u.note}/5 sur ${u.avis} avis.` },
-        { property: "og:title", content: `${u.nom} — WICO` },
-        { property: "og:description", content: u.bio },
-      ],
-    };
-  },
+  head: () => ({
+    meta: [
+      { title: "Profil — Arija Connect" },
+      {
+        name: "description",
+        content: "Profil d'un membre Arija Connect : avis, offres et ventes vérifiées.",
+      },
+      { property: "og:title", content: "Profil — Arija Connect" },
+      {
+        property: "og:description",
+        content: "Vérifiez la réputation d'un vendeur ou employeur sur Arija Connect.",
+      },
+    ],
+  }),
   component: PageProfil,
 });
 
 function PageProfil() {
   const { id } = Route.useParams();
-  return <ProfilComplet id={id} monProfil={id === "u-moi"} />;
+  return <ProfilComplet id={id} />;
 }
